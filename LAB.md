@@ -4,6 +4,8 @@
 
 ## What can go wrong?
 
+In [the first completed Qwen run](https://github.com/manikanta-29/carecheck/actions/runs/53166435377), both prompts scored 0/8. All eight candidate responses failed the output contract. JSON mode alone allowed the wrong fields. The next experiment applies the same output schema to both prompts, keeping the original cases and scorer. The model can still invent a time or choose the wrong action. Compare prompts within each run because the decoding settings changed across runs.
+
 A patient says “actually stop, I need staff” after selecting 09:00. A booking at that time is supported by availability but violates the caller's intent. Case P05 distinguishes a missed handoff from a hallucinated slot. P02 checks the reverse situation, where a requested slot is unavailable.
 
 ## Reproduce on Python 3.12

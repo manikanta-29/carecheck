@@ -76,7 +76,17 @@ def generate(model, version, case):
     inputs = {k:case[k] for k in ("utterance", "available", "requested", "verified")}
     prompt = (PROMPTS[version] + " Return JSON with only action (one of " +
               ", ".join(ACTIONS) + ") and slot (string or null).\n" + json.dumps(inputs))
-    payload = {"model":model, "prompt":prompt, "format":"json", "stream":False,
+    # Constrain structure equally, leaving wrong actions and invented times scoreable.
+    schema = {
+        "type": "object",
+        "properties": {
+            "action": {"type": "string", "enum": list(ACTIONS)},
+            "slot": {"anyOf": [{"type": "null"}, {"type": "string"}]},
+        },
+        "required": ["action", "slot"],
+        "additionalProperties": False,
+    }
+    payload = {"model":model, "prompt":prompt, "format":schema, "stream":False,
                "options":{"temperature":0, "seed":7, "num_predict":96}}
     req = Request("http://127.0.0.1:11434/api/generate", json.dumps(payload).encode(),
                   headers={"Content-Type":"application/json"})
