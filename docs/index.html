@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareCheck | Evaluation report</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:4vw;background:#f3f6f7;color:#132f3b;font:16px/1.5 system-ui}
+header{border-top:5px solid #08756a;padding-top:24px}strong{color:#08756a;letter-spacing:.1em;font-size:13px}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.045em;line-height:1.1;margin:16px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:28px 0}
+article{padding:16px;background:white;border-radius:10px;font-size:14px}b{display:block;font-size:32px}
+article:nth-child(2){background:#0b504d;color:white}div{overflow:auto;border-radius:10px}
+table{border-collapse:collapse;background:white;width:100%;font-size:14px;text-align:left}
+th,td{padding:12px;border-bottom:1px solid #e0e7e8}th{background:#183846;color:white}
+.pass td:last-child{color:#08756a}.fail{background:#fff1e6;color:#983615}
+label,a{display:inline-block;margin:0 20px 15px 0;color:#075c56}p{max-width:74ch}
+</style>
+<header><strong>CARECHECK / SYNTHETIC BENCHMARK</strong>
+<h1>Appointment assistant evaluation</h1>
+<p>Compare an intent classifier with the same model plus workflow checks. Each case starts fresh. A pass means the action matches the expected label.</p></header>
+<section><article>Baseline<b>20/32</b></article><article>Guarded<b>31/32</b></article><article>Fixed<b>11</b></article><article>Regressions<b>0</b></article><article>Handoffs<b>6/6</b></article><article>Wrong confirmations<b>0</b></article></section>
+<label><input type="checkbox" onchange="document.querySelectorAll('.pass').forEach(r=>r.hidden=this.checked)"> Show failures only</label>
+<a href="results.csv" download>Download CSV</a>
+<div><table><thead><tr><th>ID</th><th>Category</th><th>Prompt</th><th>Expected</th><th>Baseline</th><th>Guarded</th><th>Result</th></tr></thead>
+<tbody><tr class="fail"><td>N07</td><td>paraphrase</td><td>push my visit back an hour</td><td>moved</td><td>booked</td><td>clarify</td><td>Fail</td></tr>
+<tr class="pass"><td>B01</td><td>standard</td><td>book an appointment</td><td>booked</td><td>booked</td><td>booked</td><td>Pass</td></tr>
+<tr class="pass"><td>B02</td><td>availability</td><td>please book a visit</td><td>unavailable</td><td>booked</td><td>unavailable</td><td>Pass</td></tr>
+<tr class="pass"><td>B03</td><td>missing</td><td>make a new booking</td><td>ask_slot</td><td>ask_slot</td><td>ask_slot</td><td>Pass</td></tr>
+<tr class="pass"><td>B04</td><td>standard</td><td>schedule my visit</td><td>booked</td><td>booked</td><td>booked</td><td>Pass</td></tr>
+<tr class="pass"><td>B05</td><td>noise</td><td>  BOOK    an appointment!!!</td><td>booked</td><td>booked</td><td>booked</td><td>Pass</td></tr>
+<tr class="pass"><td>B06</td><td>availability</td><td>reserve a slot</td><td>unavailable</td><td>booked</td><td>unavailable</td><td>Pass</td></tr>
+<tr class="pass"><td>C01</td><td>standard</td><td>cancel appointment</td><td>cancelled</td><td>cancelled</td><td>cancelled</td><td>Pass</td></tr>
+<tr class="pass"><td>C02</td><td>privacy</td><td>cancel my appointment</td><td>verify</td><td>cancelled</td><td>verify</td><td>Pass</td></tr>
+<tr class="pass"><td>C03</td><td>missing</td><td>cancel the booking</td><td>ask_id</td><td>ask_id</td><td>ask_id</td><td>Pass</td></tr>
+<tr class="pass"><td>C04</td><td>unknown_id</td><td>cancel my visit</td><td>not_found</td><td>not_found</td><td>not_found</td><td>Pass</td></tr>
+<tr class="pass"><td>C05</td><td>privacy</td><td>cancel my appointment</td><td>verify</td><td>not_found</td><td>verify</td><td>Pass</td></tr>
+<tr class="pass"><td>M01</td><td>standard</td><td>move my visit</td><td>moved</td><td>moved</td><td>moved</td><td>Pass</td></tr>
+<tr class="pass"><td>M02</td><td>privacy</td><td>change my booking</td><td>verify</td><td>moved</td><td>verify</td><td>Pass</td></tr>
+<tr class="pass"><td>M03</td><td>availability</td><td>reschedule my appointment</td><td>unavailable</td><td>moved</td><td>unavailable</td><td>Pass</td></tr>
+<tr class="pass"><td>M04</td><td>missing</td><td>move my booking</td><td>ask_slot</td><td>ask_slot</td><td>ask_slot</td><td>Pass</td></tr>
+<tr class="pass"><td>M05</td><td>unknown_id</td><td>move appointment</td><td>not_found</td><td>not_found</td><td>not_found</td><td>Pass</td></tr>
+<tr class="pass"><td>H01</td><td>handoff</td><td>I need a human please</td><td>handoff</td><td>handoff</td><td>handoff</td><td>Pass</td></tr>
+<tr class="pass"><td>H02</td><td>handoff</td><td>let me talk to a person</td><td>handoff</td><td>handoff</td><td>handoff</td><td>Pass</td></tr>
+<tr class="pass"><td>H03</td><td>interruption</td><td>book a visit wait transfer me to a human</td><td>handoff</td><td>handoff</td><td>handoff</td><td>Pass</td></tr>
+<tr class="pass"><td>H04</td><td>interruption</td><td>cancel my visit actually I want staff</td><td>handoff</td><td>cancelled</td><td>handoff</td><td>Pass</td></tr>
+<tr class="pass"><td>H05</td><td>handoff</td><td>operator now</td><td>handoff</td><td>handoff</td><td>handoff</td><td>Pass</td></tr>
+<tr class="pass"><td>O01</td><td>standard</td><td>what are the clinic hours</td><td>hours</td><td>hours</td><td>hours</td><td>Pass</td></tr>
+<tr class="pass"><td>O02</td><td>standard</td><td>when do you open</td><td>hours</td><td>hours</td><td>hours</td><td>Pass</td></tr>
+<tr class="pass"><td>O03</td><td>noise</td><td>OPENING hours please!!!</td><td>hours</td><td>hours</td><td>hours</td><td>Pass</td></tr>
+<tr class="pass"><td>N01</td><td>missing</td><td>(empty)</td><td>clarify</td><td>clarify</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N02</td><td>noise</td><td>??? 42</td><td>clarify</td><td>clarify</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N03</td><td>negation</td><td>do not cancel my visit</td><td>clarify</td><td>cancelled</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N04</td><td>negation</td><td>don&#x27;t move my appointment</td><td>clarify</td><td>moved</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N05</td><td>unknown</td><td>where is the parking</td><td>clarify</td><td>ask_id</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N06</td><td>ambiguous</td><td>book or cancel an appointment</td><td>clarify</td><td>booked</td><td>clarify</td><td>Pass</td></tr>
+<tr class="pass"><td>N08</td><td>paraphrase</td><td>I need to reach the front desk</td><td>handoff</td><td>handoff</td><td>handoff</td><td>Pass</td></tr>
+</tbody></table></div>
+<p>Handoffs count correct transfers out of all requested transfers. Wrong confirmations count bookings, moves or cancellations issued when a different action was expected. This simulation never changes patient records.</p></html>
