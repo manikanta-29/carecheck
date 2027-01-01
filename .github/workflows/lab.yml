@@ -2,7 +2,7 @@ name: Quality lab
 on:
   workflow_dispatch:
   push:
-    paths: ['quality.py', 'appointment.py', 'test_quality.py', 'scenarios.json', 'browser_checks.py', '.github/workflows/lab.yml']
+    paths: ['speech_lab.py', 'test_speech.py', 'fhir_contract.py', 'api.py', 'clinic.py', 'quality.py', 'appointment.py', 'test_quality.py', 'scenarios.json', 'browser_checks.py', '.github/workflows/lab.yml']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,26 @@ jobs:
       - run: python evaluate.py && python quality.py --strict
       - run: python -m playwright install --with-deps chromium --only-shell
       - run: python browser_checks.py
+  speech-and-fhir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pocketsphinx==5.0.4 fhir.resources==8.1.0
+      - run: python fhir_contract.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y espeak-ng ffmpeg
+      - run: python speech_lab.py > speech.json
+      - name: Summarize synthetic speech
+        run: |
+          echo '## Offline speech replay' >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.metrics | to_entries[] | "- \(.key) = \(.value)"' speech.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: speech-traces
+          path: speech.json
   model-observation:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -28,12 +48,12 @@ jobs:
         run: |
           docker run -d --name localmodel -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
           curl --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 -fsS http://127.0.0.1:11434/api/version
-          docker exec localmodel ollama pull qwen2.5:0.5b
+          docker exec localmodel ollama pull qwen2.5:1.5b
           docker exec localmodel ollama list
       - name: Compare model responses and record any regressions
         run: |
           set +e
-          python3 quality.py --model qwen2.5:0.5b > model.json
+          python3 quality.py --model qwen2.5:1.5b > model.json
           code=$?
           set -e
           python3 - <<'PY'
