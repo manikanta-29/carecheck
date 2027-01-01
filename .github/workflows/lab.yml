@@ -1,0 +1,53 @@
+name: Quality lab
+on:
+  workflow_dispatch:
+  push:
+    paths: ['quality.py', 'appointment.py', 'test_quality.py', 'scenarios.json', 'browser_checks.py', '.github/workflows/lab.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright pytest
+      - run: python -m pytest -q
+      - run: python evaluate.py && python quality.py --strict
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python browser_checks.py
+  model-observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Start isolated model server and pull small model
+        run: |
+          docker run -d --name localmodel -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:11434/api/version
+          docker exec localmodel ollama pull qwen2.5:0.5b
+          docker exec localmodel ollama list
+      - name: Compare model responses and record any regressions
+        run: |
+          set +e
+          python3 quality.py --model qwen2.5:0.5b > model.json
+          code=$?
+          set -e
+          python3 - <<'PY'
+          import json, os
+          p = json.load(open("model.json"))["prompts"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("## Local model comparison",p["source"],file=f)
+              print("Baseline",p["baseline_pass"],"Candidate",p["candidate_pass"],"Cases",p["cases"],"Regressions",p["regressions"],file=f)
+              for row in p["results"]:
+                  print("-",row["id"],row["baseline"],"to",row["candidate"],file=f)
+          PY
+          test "$code" -eq 0 || echo "::warning::Prompt regression detected. Inspect the model artifact."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-model-outputs
+          path: model.json
+          if-no-files-found: error
