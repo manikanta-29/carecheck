@@ -2,7 +2,7 @@ name: Quality lab
 on:
   workflow_dispatch:
   push:
-    paths: ['speech_lab.py', 'test_speech.py', 'fhir_contract.py', 'api.py', 'clinic.py', 'quality.py', 'appointment.py', 'test_quality.py', 'scenarios.json', 'browser_checks.py', '.github/workflows/lab.yml']
+    paths: ['release_gate.py', 'test_release.py', 'speech_lab.py', 'test_speech.py', 'fhir_contract.py', 'api.py', 'clinic.py', 'quality.py', 'appointment.py', 'test_quality.py', 'scenarios.json', 'browser_checks.py', '.github/workflows/lab.yml']
 permissions:
   contents: read
 jobs:
@@ -71,3 +71,28 @@ jobs:
           name: paired-model-outputs
           path: model.json
           if-no-files-found: error
+  decision:
+    needs: [browser, speech-and-fhir, model-observation]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          merge-multiple: true
+      - name: Report recommendation separately from infrastructure status
+        run: |
+          status=0
+          python3 release_gate.py model.json speech.json > decision.json || status=$?
+          verdict=$(jq -er '.decision | select(. == "HOLD" or . == "REVIEW")' decision.json)
+          echo "## Recommendation: $verdict" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.reasons[] | "- " + (.case // (.voice + " / " + .reference)) + " -> " + .reason' decision.json >> "$GITHUB_STEP_SUMMARY"
+          if [ "$verdict" = HOLD ]; then
+            test "$status" -eq 1
+            echo "::warning::HOLD. See decision summary."
+          else
+            test "$status" -eq 0
+          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-review
+          path: decision.json
