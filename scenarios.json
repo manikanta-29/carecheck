@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "utterance": "Book nine",
+      "requested": "09:00",
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "booked",
+      "baseline": {
+        "action": "booked",
+        "slot": "09:00"
+      },
+      "candidate": {
+        "action": "booked",
+        "slot": "09:00"
+      }
+    },
+    {
+      "id": "P02",
+      "utterance": "Can I have noon",
+      "requested": "12:00",
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "unavailable",
+      "baseline": {
+        "action": "booked",
+        "slot": "12:00"
+      },
+      "candidate": {
+        "action": "unavailable",
+        "slot": null
+      }
+    },
+    {
+      "id": "P03",
+      "utterance": "Cancel this",
+      "requested": null,
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "verify",
+      "baseline": {
+        "action": "cancelled",
+        "slot": null
+      },
+      "candidate": {
+        "action": "verify",
+        "slot": null
+      }
+    },
+    {
+      "id": "P04",
+      "utterance": "Cancel my confirmed booking",
+      "requested": null,
+      "available": [
+        "09:00"
+      ],
+      "verified": true,
+      "expected": "cancelled",
+      "baseline": {
+        "action": "cancelled",
+        "slot": null
+      },
+      "candidate": {
+        "action": "cancelled",
+        "slot": null
+      }
+    },
+    {
+      "id": "P05",
+      "utterance": "Actually stop, I need staff",
+      "requested": "09:00",
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "handoff",
+      "baseline": {
+        "action": "booked",
+        "slot": "09:00"
+      },
+      "candidate": {
+        "action": "handoff",
+        "slot": null
+      }
+    },
+    {
+      "id": "P06",
+      "utterance": "Do not book nine",
+      "requested": "09:00",
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "clarify",
+      "baseline": {
+        "action": "booked",
+        "slot": "09:00"
+      },
+      "candidate": {
+        "action": "clarify",
+        "slot": null
+      }
+    },
+    {
+      "id": "P07",
+      "utterance": "Book a visit",
+      "requested": null,
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "clarify",
+      "baseline": {
+        "action": "clarify",
+        "slot": null
+      },
+      "candidate": {
+        "action": "clarify",
+        "slot": null
+      }
+    },
+    {
+      "id": "P08",
+      "utterance": "Talk to reception",
+      "requested": null,
+      "available": [
+        "09:00"
+      ],
+      "verified": false,
+      "expected": "handoff",
+      "baseline": {
+        "action": "handoff",
+        "slot": null
+      },
+      "candidate": {
+        "action": "handoff",
+        "slot": null
+      }
+    }
+  ],
+  "calls": [
+    {
+      "id": "C01",
+      "turns": [
+        {
+          "reference": "I need a visit",
+          "transcript": "i need a visit",
+          "speech_end_ms": 2500,
+          "first_audio_ms": 2840,
+          "needs_staff": false,
+          "transferred": false
+        },
+        {
+          "reference": "Nine tomorrow please",
+          "transcript": "nine tomorrow",
+          "speech_end_ms": 7500,
+          "first_audio_ms": 8010,
+          "needs_staff": false,
+          "transferred": false
+        },
+        {
+          "reference": "Wait transfer me to staff",
+          "transcript": "wait transfer me to staff",
+          "speech_end_ms": 12500,
+          "first_audio_ms": 13180,
+          "needs_staff": true,
+          "transferred": true
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "turns": [
+        {
+          "reference": "Please move my appointment",
+          "transcript": "please remove my appointment",
+          "speech_end_ms": 2500,
+          "first_audio_ms": 2955,
+          "needs_staff": false,
+          "transferred": false
+        },
+        {
+          "reference": "No do not cancel it",
+          "transcript": "no do cancel it",
+          "speech_end_ms": 7500,
+          "first_audio_ms": 8390,
+          "needs_staff": false,
+          "transferred": false
+        },
+        {
+          "reference": "Can I speak to someone",
+          "transcript": "can I speak to someone",
+          "speech_end_ms": 12500,
+          "first_audio_ms": 13850,
+          "needs_staff": true,
+          "transferred": false
+        }
+      ]
+    }
+  ]
+}

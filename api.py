@@ -3,13 +3,21 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from clinic import simulate
+from appointment import appointment
 
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, code, payload):
+    def do_GET(self):
+        code, body = appointment(self.path, self.headers.get("Authorization"))
+        self.reply(code, body, "application/fhir+json")
+
+    def reply(self, code, payload, mime="application/json"):
         data = json.dumps(payload).encode()
         self.send_response(code)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", mime)
+        self.send_header("Cache-Control", "no-store")
+        if code == 401:
+            self.send_header("WWW-Authenticate", "Bearer")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)

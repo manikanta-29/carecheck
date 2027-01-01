@@ -1,5 +1,9 @@
 # CareCheck
 
+[Quality lab](LAB.md) · [Prompt and call evaluator](quality.py) · [Playwright checks](browser_checks.py) · [FHIR-style API](appointment.py)
+
+The quality lab adds a local Ollama comparison, transcript scoring on simulated calls, an authenticated synthetic appointment endpoint and desktop and mobile-width report tests. The original benchmark below uses a separate classifier.
+
 **Can a scheduling assistant tell the difference between changing a visit and booking a new one?**
 
 In [case N07](data/cases.csv), a caller says “push my visit back an hour.” The classifier predicts a new booking. A workflow check stops the confirmation and asks for clarification. The requested move still fails, so the report counts the case as a miss.
@@ -65,6 +69,6 @@ Expected response is HTTP 200 with `{"action":"verify"}`. The text field is requ
 
 ## Scope and limitations
 
-Use synthetic data only. This educational simulation has no medical advice, real booking system, patient records or actual authentication. The verification flag is a fixture. The classifier works on English text and can misinterpret word order and negation. It does not process audio, run an LLM or measure clinical safety. A correct action label does not establish response quality.
+Use synthetic data only. This educational simulation has no medical advice, real booking system, patient records or actual authentication. The verification flag is a fixture. The classifier works on English text and can misinterpret word order and negation. The classifier does not process audio or establish clinical safety. Optional LLM experiments are separate. A correct action label does not establish response quality.
 
 This project was developed with AI coding assistance. The data, evaluation rules and failure examples are available for independent review.
