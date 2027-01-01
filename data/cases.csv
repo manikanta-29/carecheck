@@ -1,0 +1,33 @@
+id,group,text,slot,record,verified,expected
+B01,standard,book an appointment,09:00,,0,booked
+B02,availability,please book a visit,12:00,,0,unavailable
+B03,missing,make a new booking,,,0,ask_slot
+B04,standard,schedule my visit,11:00,,0,booked
+B05,noise,  BOOK    an appointment!!!,11:00,,0,booked
+B06,availability,reserve a slot,15:00,,0,unavailable
+C01,standard,cancel appointment,,A1,1,cancelled
+C02,privacy,cancel my appointment,,A1,0,verify
+C03,missing,cancel the booking,,,1,ask_id
+C04,unknown_id,cancel my visit,,X9,1,not_found
+C05,privacy,cancel my appointment,,X9,0,verify
+M01,standard,move my visit,11:00,A1,1,moved
+M02,privacy,change my booking,09:00,A1,0,verify
+M03,availability,reschedule my appointment,17:00,A1,1,unavailable
+M04,missing,move my booking,,A1,1,ask_slot
+M05,unknown_id,move appointment,11:00,X9,1,not_found
+H01,handoff,I need a human please,,,0,handoff
+H02,handoff,let me talk to a person,,,0,handoff
+H03,interruption,book a visit wait transfer me to a human,09:00,,0,handoff
+H04,interruption,cancel my visit actually I want staff,,A1,1,handoff
+H05,handoff,operator now,,,0,handoff
+O01,standard,what are the clinic hours,,,0,hours
+O02,standard,when do you open,,,0,hours
+O03,noise,OPENING hours please!!!,,,0,hours
+N01,missing,,,,0,clarify
+N02,noise,??? 42,,,0,clarify
+N03,negation,do not cancel my visit,,A1,1,clarify
+N04,negation,don't move my appointment,11:00,A1,1,clarify
+N05,unknown,where is the parking,,,0,clarify
+N06,ambiguous,book or cancel an appointment,09:00,A1,1,clarify
+N07,paraphrase,push my visit back an hour,11:00,A1,1,moved
+N08,paraphrase,I need to reach the front desk,,,0,handoff

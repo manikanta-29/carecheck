@@ -1,0 +1,43 @@
+intent,text
+book,book a visit
+book,please schedule my appointment
+book,reserve an appointment
+book,make a booking
+book,can I see someone
+book,find an open slot
+book,I need a new appointment
+book,schedule a visit
+cancel,cancel my booking
+cancel,please cancel this appointment
+cancel,remove my visit
+cancel,call off my appointment
+cancel,delete the booking
+cancel,I cannot attend anymore
+cancel,cancel my slot
+cancel,drop the reservation
+move,reschedule my visit
+move,move my appointment
+move,change the date
+move,can we move it
+move,switch my booking
+move,another time please
+move,change my appointment time
+move,reschedule to a later slot
+handoff,connect me to a human
+handoff,let me speak to staff
+handoff,transfer me to reception
+handoff,can I talk to someone
+handoff,real person please
+handoff,I want an agent
+handoff,operator please
+handoff,need a human
+hours,what time do you open
+hours,when do you close
+hours,clinic opening hours
+hours,what are your hours
+hours,are you open today
+hours,when does the clinic open
+hours,office hours please
+hours,closing time
+book, BOOK a visit!
+hours,
