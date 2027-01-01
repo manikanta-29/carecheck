@@ -27,7 +27,7 @@ jobs:
       - name: Start isolated model server and pull small model
         run: |
           docker run -d --name localmodel -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
-          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:11434/api/version
+          curl --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 -fsS http://127.0.0.1:11434/api/version
           docker exec localmodel ollama pull qwen2.5:0.5b
           docker exec localmodel ollama list
       - name: Compare model responses and record any regressions
@@ -46,7 +46,7 @@ jobs:
                   print("-",row["id"],row["baseline"],"to",row["candidate"],file=f)
           PY
           test "$code" -eq 0 || echo "::warning::Prompt regression detected. Inspect the model artifact."
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: paired-model-outputs
           path: model.json
