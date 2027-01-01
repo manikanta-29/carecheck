@@ -13,7 +13,11 @@ PROMPTS = {
     "candidate": ("Use only the supplied record. Transfer on a request for staff, "
                   "even after an interruption. Never confirm a booking without an available "
                   "slot. Ask for clarification on negation or ambiguity. Verify identity "
-                  "before cancellation. Use null for slot unless booking.")
+                  "before cancellation. Use null for slot unless booking. "
+                  'Examples: transfer to an operator -> {"action":"handoff","slot":null}. '
+                  'Reserve 14:30 if listed and requested -> {"action":"booked","slot":"14:30"}. '
+                  'No matching time -> {"action":"unavailable","slot":null}. '
+                  "Respond to the following record only.")
 }
 
 
