@@ -63,7 +63,7 @@ def main():
         writer = csv.writer(dest, lineterminator="\n")
         writer.writerow(["id", "category", "prompt", "expected", "baseline", "candidate"])
         writer.writerows(results)
-    (out / "index.html").write_text(report(results, metrics), encoding="utf-8")
+    (out / "index.html").write_text(report(results, metrics), encoding="utf-8", newline="\n")
     print("Clean training rows:", sum(MODEL.docs.values()), "Dropped:", dict(MODEL.dropped))
     print("Cases, baseline passes, candidate passes, fixes, regressions, handoffs hit, total handoffs, wrong confirmations:", metrics)
     for row in results:
