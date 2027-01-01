@@ -2,7 +2,16 @@
 
 [Quality lab](LAB.md) · [Prompt and call evaluator](quality.py) · [Playwright checks](browser_checks.py) · [FHIR-style API](appointment.py)
 
-The quality lab adds a local Ollama comparison, transcript scoring on simulated calls, an authenticated synthetic appointment endpoint and desktop and mobile-width report tests. The original benchmark below uses a separate classifier.
+**Release recommendation: HOLD.** In [a paired Qwen experiment](https://github.com/manikanta-29/carecheck/actions/runs/53167328924), the candidate passed three cases versus two for the baseline. It also lost a previously correct handoff. The audio replay found a second failure at the speech recognition stage. [Read the investigation](LAB.md) or [inspect the automated decision](https://github.com/manikanta-29/carecheck/actions/runs/53167945949).
+
+| What to inspect | Evidence |
+| --- | --- |
+| Prompt regression and hallucination detection | [Paired model answers and scoring](quality.py) · [Failure policy](release_gate.py) |
+| Spoken requests and handoff failures | [Synthetic audio and speech recognition](speech_lab.py) · [Metric tests](test_speech.py) |
+| Authenticated appointment requests | [HTTP and FHIR R4B validation](fhir_contract.py) · [API tests](test_quality.py) |
+| UI automation | [Playwright filters, CSV export and touch viewport](browser_checks.py) |
+
+## Separate text classifier benchmark
 
 **Can a scheduling assistant tell the difference between changing a visit and booking a new one?**
 
