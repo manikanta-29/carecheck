@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "CareCheck | Synthetic workflow checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Available slot",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/evaluate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"book a visit\",\"slot\":\"09:00\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Expected action\", () => pm.expect(pm.response.json().action).to.eql(\"booked\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsupported slot",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/evaluate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"book a visit\",\"slot\":\"23:00\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Expected action\", () => pm.expect(pm.response.json().action).to.eql(\"unavailable\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify before cancellation",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/evaluate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"cancel my visit\",\"record\":\"A1\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Expected action\", () => pm.expect(pm.response.json().action).to.eql(\"verify\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interrupt and transfer",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/evaluate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"book a visit wait human\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Expected action\", () => pm.expect(pm.response.json().action).to.eql(\"handoff\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject string boolean",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/evaluate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"cancel\",\"verified\":\"false\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Validation error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareCheck | Evaluation report</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:4vw;background:#f3f6f7;color:#132f3b;font:16px/1.5 system-ui}
+header{border-top:5px solid #08756a;padding-top:24px}strong{color:#08756a;letter-spacing:.1em;font-size:13px}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.045em;line-height:1.1;margin:16px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:28px 0}
+article{padding:16px;background:white;border-radius:10px;font-size:14px}b{display:block;font-size:32px}
+article:nth-child(2){background:#0b504d;color:white}div{overflow:auto;border-radius:10px}
+table{border-collapse:collapse;background:white;width:100%;font-size:14px;text-align:left}
+th,td{padding:12px;border-bottom:1px solid #e0e7e8}th{background:#183846;color:white}
+.pass td:last-child{color:#08756a}.fail{background:#fff1e6;color:#983615}
+label,a{display:inline-block;margin:0 20px 15px 0;color:#075c56}p{max-width:74ch}
+</style>
+<header><strong>CARECHECK / SYNTHETIC BENCHMARK</strong>
+<h1>Appointment assistant evaluation</h1>
+<p>Compare an intent classifier with the same model plus workflow checks. Each case starts fresh. A pass means the action matches the expected label.</p></header>
+<section><!--cards--></section>
+<label><input type="checkbox" onchange="document.querySelectorAll('.pass').forEach(r=>r.hidden=this.checked)"> Show failures only</label>
+<a href="results.csv" download>Download CSV</a>
+<div><table><thead><tr><th>ID</th><th>Category</th><th>Prompt</th><th>Expected</th><th>Baseline</th><th>Guarded</th><th>Result</th></tr></thead>
+<tbody><!--rows--></tbody></table></div>
+<p>Handoffs count correct transfers out of all requested transfers. Wrong confirmations count bookings, moves or cancellations issued when a different action was expected. This simulation never changes patient records.</p></html>
